@@ -1,0 +1,11 @@
+E:\DoAnTotNghiep\dact-incident\src\Dact.Domain\bin\Debug\net10.0\Dact.Domain.deps.json
+E:\DoAnTotNghiep\dact-incident\src\Dact.Domain\bin\Debug\net10.0\Dact.Domain.dll
+E:\DoAnTotNghiep\dact-incident\src\Dact.Domain\bin\Debug\net10.0\Dact.Domain.pdb
+E:\DoAnTotNghiep\dact-incident\src\Dact.Domain\obj\Debug\net10.0\Dact.Domain.GeneratedMSBuildEditorConfig.editorconfig
+E:\DoAnTotNghiep\dact-incident\src\Dact.Domain\obj\Debug\net10.0\Dact.Domain.AssemblyInfoInputs.cache
+E:\DoAnTotNghiep\dact-incident\src\Dact.Domain\obj\Debug\net10.0\Dact.Domain.AssemblyInfo.cs
+E:\DoAnTotNghiep\dact-incident\src\Dact.Domain\obj\Debug\net10.0\Dact.Domain.csproj.CoreCompileInputs.cache
+E:\DoAnTotNghiep\dact-incident\src\Dact.Domain\obj\Debug\net10.0\Dact.Domain.dll
+E:\DoAnTotNghiep\dact-incident\src\Dact.Domain\obj\Debug\net10.0\refint\Dact.Domain.dll
+E:\DoAnTotNghiep\dact-incident\src\Dact.Domain\obj\Debug\net10.0\Dact.Domain.pdb
+E:\DoAnTotNghiep\dact-incident\src\Dact.Domain\obj\Debug\net10.0\ref\Dact.Domain.dll

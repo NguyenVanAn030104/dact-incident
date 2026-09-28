@@ -1,0 +1,15 @@
+E:\DoAnTotNghiep\dact-incident\src\Dact.Application\bin\Debug\net10.0\Dact.Application.deps.json
+E:\DoAnTotNghiep\dact-incident\src\Dact.Application\bin\Debug\net10.0\Dact.Application.dll
+E:\DoAnTotNghiep\dact-incident\src\Dact.Application\bin\Debug\net10.0\Dact.Application.pdb
+E:\DoAnTotNghiep\dact-incident\src\Dact.Application\bin\Debug\net10.0\Dact.Domain.dll
+E:\DoAnTotNghiep\dact-incident\src\Dact.Application\bin\Debug\net10.0\Dact.Domain.pdb
+E:\DoAnTotNghiep\dact-incident\src\Dact.Application\obj\Debug\net10.0\Dact.Application.csproj.AssemblyReference.cache
+E:\DoAnTotNghiep\dact-incident\src\Dact.Application\obj\Debug\net10.0\Dact.Application.GeneratedMSBuildEditorConfig.editorconfig
+E:\DoAnTotNghiep\dact-incident\src\Dact.Application\obj\Debug\net10.0\Dact.Application.AssemblyInfoInputs.cache
+E:\DoAnTotNghiep\dact-incident\src\Dact.Application\obj\Debug\net10.0\Dact.Application.AssemblyInfo.cs
+E:\DoAnTotNghiep\dact-incident\src\Dact.Application\obj\Debug\net10.0\Dact.Application.csproj.CoreCompileInputs.cache
+E:\DoAnTotNghiep\dact-incident\src\Dact.Application\obj\Debug\net10.0\Dact.App.35733988.Up2Date
+E:\DoAnTotNghiep\dact-incident\src\Dact.Application\obj\Debug\net10.0\Dact.Application.dll
+E:\DoAnTotNghiep\dact-incident\src\Dact.Application\obj\Debug\net10.0\refint\Dact.Application.dll
+E:\DoAnTotNghiep\dact-incident\src\Dact.Application\obj\Debug\net10.0\Dact.Application.pdb
+E:\DoAnTotNghiep\dact-incident\src\Dact.Application\obj\Debug\net10.0\ref\Dact.Application.dll

@@ -202,3 +202,4 @@ E:\DoAnTotNghiep\dact-incident\backend\tests\Dact.Tests\obj\Debug\net10.0\refint
 E:\DoAnTotNghiep\dact-incident\backend\tests\Dact.Tests\obj\Debug\net10.0\Dact.Tests.pdb
 E:\DoAnTotNghiep\dact-incident\backend\tests\Dact.Tests\obj\Debug\net10.0\Dact.Tests.genruntimeconfig.cache
 E:\DoAnTotNghiep\dact-incident\backend\tests\Dact.Tests\obj\Debug\net10.0\ref\Dact.Tests.dll
+E:\DoAnTotNghiep\dact-incident\backend\tests\Dact.Tests\obj\Debug\net10.0\Dact.Tests.sourcelink.json

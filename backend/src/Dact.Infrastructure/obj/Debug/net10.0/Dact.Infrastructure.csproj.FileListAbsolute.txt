@@ -32,3 +32,6 @@ E:\DoAnTotNghiep\dact-incident\backend\src\Dact.Infrastructure\obj\Debug\net10.0
 E:\DoAnTotNghiep\dact-incident\backend\src\Dact.Infrastructure\obj\Debug\net10.0\refint\Dact.Infrastructure.dll
 E:\DoAnTotNghiep\dact-incident\backend\src\Dact.Infrastructure\obj\Debug\net10.0\Dact.Infrastructure.pdb
 E:\DoAnTotNghiep\dact-incident\backend\src\Dact.Infrastructure\obj\Debug\net10.0\ref\Dact.Infrastructure.dll
+E:\DoAnTotNghiep\dact-incident\backend\src\Dact.Infrastructure\bin\Debug\net10.0\Dact.Infrastructure.runtimeconfig.json
+E:\DoAnTotNghiep\dact-incident\backend\src\Dact.Infrastructure\obj\Debug\net10.0\Dact.Infrastructure.sourcelink.json
+E:\DoAnTotNghiep\dact-incident\backend\src\Dact.Infrastructure\obj\Debug\net10.0\Dact.Infrastructure.genruntimeconfig.cache

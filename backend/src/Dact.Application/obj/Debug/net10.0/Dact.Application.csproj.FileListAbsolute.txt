@@ -28,3 +28,4 @@ E:\DoAnTotNghiep\dact-incident\backend\src\Dact.Application\obj\Debug\net10.0\Da
 E:\DoAnTotNghiep\dact-incident\backend\src\Dact.Application\obj\Debug\net10.0\refint\Dact.Application.dll
 E:\DoAnTotNghiep\dact-incident\backend\src\Dact.Application\obj\Debug\net10.0\Dact.Application.pdb
 E:\DoAnTotNghiep\dact-incident\backend\src\Dact.Application\obj\Debug\net10.0\ref\Dact.Application.dll
+E:\DoAnTotNghiep\dact-incident\backend\src\Dact.Application\obj\Debug\net10.0\Dact.Application.sourcelink.json

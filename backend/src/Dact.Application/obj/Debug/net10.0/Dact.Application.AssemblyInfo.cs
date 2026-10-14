@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Dact.Application")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+fcaba3e757e37e1e011d387d846772ada78404e4")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+2fc554ce9dfdbe5f6531c26257946d41ea020916")]
 [assembly: System.Reflection.AssemblyProductAttribute("Dact.Application")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Dact.Application")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

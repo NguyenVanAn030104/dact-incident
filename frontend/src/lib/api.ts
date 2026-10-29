@@ -18,3 +18,59 @@ export async function api(path: string, options: RequestInit = {}) {
   }
   return res;
 }
+
+export const imgUrl = (file: string) => `${API}/uploads/${file}`;
+
+export const STATUS_VI: Record<string, string> = {
+  New: "Mới",
+  Classified: "Đã phân loại",
+  Assigned: "Đã giao",
+  InProgress: "Đang xử lý",
+  WaitingConfirmation: "Chờ xác nhận",
+  Closed: "Đã đóng",
+  Reopened: "Mở lại",
+};
+
+export const STATUS_COLOR: Record<string, string> = {
+  New: "bg-blue-100 text-blue-700",
+  Classified: "bg-indigo-100 text-indigo-700",
+  Assigned: "bg-purple-100 text-purple-700",
+  InProgress: "bg-amber-100 text-amber-700",
+  WaitingConfirmation: "bg-cyan-100 text-cyan-700",
+  Closed: "bg-green-100 text-green-700",
+  Reopened: "bg-red-100 text-red-700",
+};
+
+export const CATEGORY_VI: Record<string, string> = {
+  WaterLeak: "Rò rỉ nước",
+  Electrical: "Điện",
+  Furniture: "Bàn ghế / thiết bị",
+  Sanitation: "Vệ sinh",
+  DoorLock: "Cửa / khóa",
+  WallCeiling: "Tường / trần",
+  FireSmoke: "Cháy / khói",
+  Other: "Khác",
+};
+
+export const SEVERITY_VI: Record<string, string> = {
+  Low: "Thấp",
+  Medium: "Trung bình",
+  High: "Cao",
+  Critical: "Khẩn cấp",
+};
+
+export const ROLE_VI: Record<string, string> = {
+  Reporter: "Người báo",
+  Staff: "Nhân viên",
+  Dispatcher: "Điều phối",
+  Admin: "Quản trị",
+};
+
+export const NEXT_STATUS: Record<string, string[]> = {
+  New: ["InProgress"],
+  Classified: ["InProgress"],
+  Assigned: ["InProgress"],
+  InProgress: ["WaitingConfirmation"],
+  WaitingConfirmation: ["Closed", "Reopened"],
+  Reopened: ["InProgress"],
+};

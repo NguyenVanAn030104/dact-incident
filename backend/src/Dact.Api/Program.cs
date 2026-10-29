@@ -5,6 +5,7 @@ using Dact.Infrastructure;
 using Dact.Infrastructure.Storage;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.FileProviders;
 using Microsoft.IdentityModel.Tokens;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -17,9 +18,9 @@ builder.Services.AddOpenApi();
 builder.Services.AddDbContext<AppDbContext>(o =>
     o.UseNpgsql(builder.Configuration.GetConnectionString("Default")));
 
+var uploadsPath = Path.Combine(builder.Environment.ContentRootPath, "uploads");
 builder.Services.AddScoped<TokenService>();
-builder.Services.AddSingleton<IFileStorage>(
-    new LocalFileStorage(Path.Combine(builder.Environment.ContentRootPath, "uploads")));
+builder.Services.AddSingleton<IFileStorage>(new LocalFileStorage(uploadsPath));
 
 builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
     .AddJwtBearer(o =>
@@ -50,6 +51,14 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseCors();
+
+Directory.CreateDirectory(uploadsPath);
+app.UseStaticFiles(new StaticFileOptions
+{
+    FileProvider = new PhysicalFileProvider(uploadsPath),
+    RequestPath = "/uploads"
+});
+
 app.UseAuthentication();
 app.UseAuthorization();
 

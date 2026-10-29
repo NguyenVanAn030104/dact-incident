@@ -1,9 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { api } from "@/lib/api";
-
-const categories = ["WaterLeak", "Electrical", "Furniture", "Sanitation", "DoorLock", "WallCeiling", "FireSmoke", "Other"];
+import { api, CATEGORY_VI } from "@/lib/api";
 
 export default function Report() {
   const router = useRouter();
@@ -12,7 +10,9 @@ export default function Report() {
   const [category, setCategory] = useState("Other");
   const [description, setDescription] = useState("");
   const [file, setFile] = useState<File | null>(null);
+  const [preview, setPreview] = useState("");
   const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
 
   useEffect(() => {
     api("/api/rooms").then((r) => r.json()).then((d) => {
@@ -21,8 +21,15 @@ export default function Report() {
     });
   }, []);
 
+  function pick(f: File | null) {
+    setFile(f);
+    setPreview(f ? URL.createObjectURL(f) : "");
+  }
+
   async function submit(e: React.FormEvent) {
     e.preventDefault();
+    setError("");
+    if (!roomId) return setError("Hãy chọn phòng");
     setBusy(true);
     const fd = new FormData();
     fd.append("roomId", roomId);
@@ -32,22 +39,34 @@ export default function Report() {
     const res = await api("/api/incidents", { method: "POST", body: fd });
     setBusy(false);
     if (res.ok) router.push("/incidents");
-    else alert("Gửi thất bại");
+    else setError("Gửi thất bại, thử lại");
   }
 
   return (
-    <main className="max-w-md mx-auto p-4 text-black">
+    <main className="max-w-md mx-auto p-4">
       <h1 className="text-xl font-bold mb-4">Báo sự cố</h1>
-      <form onSubmit={submit} className="space-y-3">
-        <select className="w-full border rounded p-2" value={roomId} onChange={(e) => setRoomId(e.target.value)}>
-          {rooms.map((r) => <option key={r.id} value={r.id}>{r.building} - {r.name}</option>)}
-        </select>
-        <select className="w-full border rounded p-2" value={category} onChange={(e) => setCategory(e.target.value)}>
-          {categories.map((c) => <option key={c}>{c}</option>)}
-        </select>
-        <textarea className="w-full border rounded p-2" rows={3} placeholder="Mô tả ngắn" value={description} onChange={(e) => setDescription(e.target.value)} />
-        <input type="file" accept="image/*" capture="environment" onChange={(e) => setFile(e.target.files?.[0] ?? null)} />
-        <button disabled={busy} className="w-full bg-blue-600 text-white rounded p-2">{busy ? "Đang gửi..." : "Gửi báo cáo"}</button>
+      <form onSubmit={submit} className="bg-white border rounded-lg p-4 space-y-3">
+        <label className="block text-sm">Vị trí
+          <select className="mt-1 w-full border rounded p-2" value={roomId} onChange={(e) => setRoomId(e.target.value)}>
+            {rooms.map((r) => <option key={r.id} value={r.id}>{r.building} - {r.name}</option>)}
+          </select>
+        </label>
+        <label className="block text-sm">Loại sự cố
+          <select className="mt-1 w-full border rounded p-2" value={category} onChange={(e) => setCategory(e.target.value)}>
+            {Object.entries(CATEGORY_VI).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
+          </select>
+        </label>
+        <label className="block text-sm">Mô tả ngắn
+          <textarea className="mt-1 w-full border rounded p-2" rows={3} value={description} onChange={(e) => setDescription(e.target.value)} />
+        </label>
+        <label className="block text-sm">Ảnh sự cố
+          <input className="mt-1 block w-full" type="file" accept="image/*" capture="environment" onChange={(e) => pick(e.target.files?.[0] ?? null)} />
+        </label>
+        {preview && <img src={preview} alt="Xem trước" className="w-full max-h-64 object-contain rounded border" />}
+        {error && <p className="text-red-600 text-sm">{error}</p>}
+        <button disabled={busy} className="w-full bg-blue-600 text-white rounded p-2 disabled:opacity-50">
+          {busy ? "Đang gửi..." : "Gửi báo cáo"}
+        </button>
       </form>
     </main>
   );

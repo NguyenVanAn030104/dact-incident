@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { api, getUser, NEXT_STATUS, STATUS_VI, STATUS_COLOR, CATEGORY_VI, SEVERITY_VI } from "@/lib/api";
+import { api, getUser, allowedNext, STATUS_VI, STATUS_COLOR, CATEGORY_VI, SEVERITY_VI } from "@/lib/api";
 
 export default function Incidents() {
   const [items, setItems] = useState<any[]>([]);
@@ -53,7 +53,7 @@ export default function Incidents() {
               {i.description ? ` · ${i.description}` : ""}
             </p>
             <p className="text-xs text-gray-400 mt-1">{new Date(i.createdAt).toLocaleString("vi-VN")}</p>
-            {canChange && (NEXT_STATUS[i.status] ?? []).map((s) => (
+            {allowedNext(role, i.status).map((s) => (
               <button key={s} onClick={() => change(i.id, s)} className="mt-2 mr-2 text-sm border rounded px-2 py-1 hover:bg-gray-50">
                 → {STATUS_VI[s]}
               </button>

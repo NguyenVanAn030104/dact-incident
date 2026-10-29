@@ -27,7 +27,6 @@ public class IncidentsController : ControllerBase
 
     private int CurrentUserId => int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
 
-    // Tạo sự cố: multipart/form-data gồm roomId, description, category (không bắt buộc), file ảnh
     [HttpPost]
     [RequestSizeLimit(10_000_000)]
     public async Task<IActionResult> Create(
@@ -72,7 +71,6 @@ public class IncidentsController : ControllerBase
         return Ok(new { incident.Id, Status = incident.Status.ToString() });
     }
 
-    // Danh sách: Reporter chỉ thấy của mình, các vai trò khác thấy tất cả
     [HttpGet]
     public async Task<IActionResult> List()
     {
@@ -127,17 +125,42 @@ public class IncidentsController : ControllerBase
         });
     }
 
-    // Đổi trạng thái (chỉ nhân viên, điều phối, admin)
+    private static bool IsAllowed(string? role, int userId, Incident i, IncidentStatus to)
+    {
+        var from = i.Status;
+        if (from == to) return false;
+
+        if (role == nameof(UserRole.Reporter))
+            return i.ReporterId == userId
+                && from == IncidentStatus.WaitingConfirmation
+                && (to == IncidentStatus.Closed || to == IncidentStatus.Reopened);
+
+        var staffOk =
+            (to == IncidentStatus.InProgress &&
+                (from is IncidentStatus.New or IncidentStatus.Classified or IncidentStatus.Assigned or IncidentStatus.Reopened))
+            || (from == IncidentStatus.InProgress && to == IncidentStatus.WaitingConfirmation);
+
+        if (role == nameof(UserRole.Staff)) return staffOk;
+
+        if (role is nameof(UserRole.Dispatcher) or nameof(UserRole.Admin))
+            return staffOk || (to == IncidentStatus.Closed && from != IncidentStatus.Closed);
+
+        return false;
+    }
+
     [HttpPost("{id:int}/status")]
-    [Authorize(Roles = "Staff,Dispatcher,Admin")]
     public async Task<IActionResult> ChangeStatus(int id, ChangeStatusRequest req)
     {
         var i = await _db.Incidents.FirstOrDefaultAsync(x => x.Id == id);
         if (i == null) return NotFound();
 
+        var role = User.FindFirstValue(ClaimTypes.Role);
+        if (!IsAllowed(role, CurrentUserId, i, req.ToStatus))
+            return StatusCode(403, new { message = "Không được phép chuyển trạng thái này" });
+
         var from = i.Status;
         i.Status = req.ToStatus;
-        if (req.ToStatus == IncidentStatus.Closed) i.ClosedAt = DateTime.UtcNow;
+        i.ClosedAt = req.ToStatus == IncidentStatus.Closed ? DateTime.UtcNow : null;
 
         _db.IncidentStatusHistories.Add(new IncidentStatusHistory
         {

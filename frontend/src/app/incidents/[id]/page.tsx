@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
 import Link from "next/link";
-import { api, getUser, imgUrl, NEXT_STATUS, STATUS_VI, STATUS_COLOR, CATEGORY_VI, SEVERITY_VI } from "@/lib/api";
+import { api, getUser, imgUrl, allowedNext, STATUS_VI, STATUS_COLOR, CATEGORY_VI, SEVERITY_VI } from "@/lib/api";
 
 export default function IncidentDetail() {
   const { id } = useParams<{ id: string }>();
@@ -61,12 +61,12 @@ export default function IncidentDetail() {
         </div>
       </div>
 
-      {canChange && (NEXT_STATUS[item.status] ?? []).length > 0 && (
+      {allowedNext(role, item.status).length > 0 && (
         <div className="bg-white border rounded-lg p-4 space-y-2">
           <h2 className="font-semibold">Cập nhật trạng thái</h2>
           <input className="w-full border rounded p-2 text-sm" placeholder="Ghi chú (không bắt buộc)" value={note} onChange={(e) => setNote(e.target.value)} />
           <div className="flex gap-2 flex-wrap">
-            {(NEXT_STATUS[item.status] ?? []).map((s) => (
+            {allowedNext(role, item.status).map((s) => (
               <button key={s} onClick={() => change(s)} className="bg-blue-600 text-white rounded px-3 py-1.5 text-sm">
                 → {STATUS_VI[s]}
               </button>

@@ -74,3 +74,21 @@ export const NEXT_STATUS: Record<string, string[]> = {
   WaitingConfirmation: ["Closed", "Reopened"],
   Reopened: ["InProgress"],
 };
+
+export function allowedNext(role: string, status: string): string[] {
+  if (role === "Reporter") {
+    return status === "WaitingConfirmation" ? ["Closed", "Reopened"] : [];
+  }
+  const staff: Record<string, string[]> = {
+    New: ["InProgress"],
+    Classified: ["InProgress"],
+    Assigned: ["InProgress"],
+    InProgress: ["WaitingConfirmation"],
+    Reopened: ["InProgress"],
+  };
+  const list = [...(staff[status] ?? [])];
+  if ((role === "Dispatcher" || role === "Admin") && status !== "Closed" && !list.includes("Closed")) {
+    list.push("Closed");
+  }
+  return list;
+}

@@ -20,6 +20,8 @@ builder.Services.AddDbContext<AppDbContext>(o =>
 
 var uploadsPath = Path.Combine(builder.Environment.ContentRootPath, "uploads");
 builder.Services.AddScoped<TokenService>();
+builder.Services.AddScoped<AssignmentService>();
+builder.Services.AddHttpClient<AiAnalysisService>();
 builder.Services.AddSingleton<IFileStorage>(new LocalFileStorage(uploadsPath));
 
 builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)

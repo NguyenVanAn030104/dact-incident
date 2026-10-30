@@ -26,6 +26,7 @@ public class AppDbContext : DbContext
         b.Entity<Building>().HasIndex(x => x.Code).IsUnique();
         b.Entity<Room>().HasIndex(r => r.QrCode).IsUnique();
         b.Entity<Incident>().Property(i => i.Category).HasConversion<string>();
+        b.Entity<Incident>().Property(i => i.AiCategory).HasConversion<string>();
     b.Entity<Incident>().Property(i => i.Severity).HasConversion<string>();
     b.Entity<Incident>().Property(i => i.Status).HasConversion<string>();
     b.Entity<IncidentStatusHistory>().Property(h => h.FromStatus).HasConversion<string>();

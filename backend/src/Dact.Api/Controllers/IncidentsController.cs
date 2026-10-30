@@ -1,4 +1,5 @@
 using System.Security.Claims;
+using Dact.Api.Services;
 using Dact.Application.Storage;
 using Dact.Domain;
 using Dact.Domain.Entities;
@@ -18,11 +19,15 @@ public class IncidentsController : ControllerBase
 {
     private readonly AppDbContext _db;
     private readonly IFileStorage _storage;
+    private readonly AssignmentService _assign;
+    private readonly AiAnalysisService _ai;
 
-    public IncidentsController(AppDbContext db, IFileStorage storage)
+    public IncidentsController(AppDbContext db, IFileStorage storage, AssignmentService assign, AiAnalysisService ai)
     {
         _db = db;
         _storage = storage;
+        _assign = assign;
+        _ai = ai;
     }
 
     private int CurrentUserId => int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
@@ -48,10 +53,14 @@ public class IncidentsController : ControllerBase
             Status = IncidentStatus.New
         };
 
+        byte[]? imageBytes = null;
         if (image != null && image.Length > 0)
         {
-            await using var s = image.OpenReadStream();
-            var path = await _storage.SaveAsync(s, image.FileName);
+            using var ms = new MemoryStream();
+            await image.CopyToAsync(ms);
+            imageBytes = ms.ToArray();
+            ms.Position = 0;
+            var path = await _storage.SaveAsync(ms, image.FileName);
             incident.Images.Add(new IncidentImage { FilePath = path });
         }
 
@@ -68,7 +77,12 @@ public class IncidentsController : ControllerBase
         });
         await _db.SaveChangesAsync();
 
-        return Ok(new { incident.Id, Status = incident.Status.ToString() });
+        if (imageBytes != null)
+            await _ai.ApplyAsync(incident, imageBytes, image!.ContentType);
+
+        var assignee = await _assign.AutoAssignAsync(incident);
+
+        return Ok(new { incident.Id, Status = incident.Status.ToString(), AssignedTo = assignee?.FullName });
     }
 
     [HttpGet]
@@ -99,6 +113,7 @@ public class IncidentsController : ControllerBase
             .Include(x => x.Room)
             .Include(x => x.Images)
             .Include(x => x.StatusHistories)
+            .Include(x => x.Assignments).ThenInclude(a => a.AssignedToUser)
             .FirstOrDefaultAsync(x => x.Id == id);
         if (i == null) return NotFound();
 
@@ -114,6 +129,13 @@ public class IncidentsController : ControllerBase
             Status = i.Status.ToString(),
             i.Description,
             i.CreatedAt,
+            AiCategory = i.AiCategory?.ToString(),
+            i.AiConfidence,
+            i.AiMatch,
+            i.AiReason,
+            i.AiStatus,
+            AssignedTo = i.Assignments.OrderByDescending(a => a.AssignedAt)
+                .Select(a => a.AssignedToUser.FullName).FirstOrDefault(),
             Images = i.Images.Select(x => x.FilePath),
             History = i.StatusHistories.OrderBy(h => h.ChangedAt).Select(h => new
             {

@@ -128,8 +128,20 @@ namespace Dact.Infrastructure.Migrations
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
 
+                    b.Property<string>("AiCategory")
+                        .HasColumnType("text");
+
                     b.Property<float?>("AiConfidence")
                         .HasColumnType("real");
+
+                    b.Property<bool?>("AiMatch")
+                        .HasColumnType("boolean");
+
+                    b.Property<string>("AiReason")
+                        .HasColumnType("text");
+
+                    b.Property<string>("AiStatus")
+                        .HasColumnType("text");
 
                     b.Property<string>("Category")
                         .IsRequired()

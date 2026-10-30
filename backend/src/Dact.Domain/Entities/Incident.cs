@@ -16,6 +16,10 @@ public class Incident
     public IncidentStatus Status { get; set; } = IncidentStatus.New;
 
     public float? AiConfidence { get; set; }
+    public IncidentCategory? AiCategory { get; set; }
+    public bool? AiMatch { get; set; }
+    public string? AiReason { get; set; }
+    public string? AiStatus { get; set; }
     public bool IsLabelCorrectedByHuman { get; set; } = false;
 
     public int? DepartmentId { get; set; }

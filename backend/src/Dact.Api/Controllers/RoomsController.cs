@@ -26,4 +26,20 @@ public class RoomsController : ControllerBase
                 Floor = r.Floor.Number,
                 r.QrCode
             }).ToListAsync());
+
+    [HttpGet("by-qr/{qr}")]
+    public async Task<IActionResult> ByQr(string qr)
+    {
+        var room = await _db.Rooms.AsNoTracking()
+            .Where(r => r.QrCode == qr)
+            .Select(r => new
+            {
+                r.Id,
+                r.Code,
+                r.Name,
+                Building = r.Floor.Building.Name,
+                Floor = r.Floor.Number
+            }).FirstOrDefaultAsync();
+        return room == null ? NotFound() : Ok(room);
+    }
 }

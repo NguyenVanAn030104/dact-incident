@@ -25,10 +25,10 @@ export default function IncidentDetail() {
     load();
   }
 
-  const canChange = ["Staff", "Dispatcher", "Admin"].includes(role);
-
   if (error) return <main className="max-w-3xl mx-auto p-4"><p className="text-red-600">{error}</p><Link href="/incidents" className="underline">← Quay lại</Link></main>;
   if (!item) return <main className="max-w-3xl mx-auto p-4 text-gray-500">Đang tải...</main>;
+
+  const next = allowedNext(role, item.status);
 
   return (
     <main className="max-w-3xl mx-auto p-4 space-y-4">
@@ -44,9 +44,30 @@ export default function IncidentDetail() {
         <dl className="mt-3 grid grid-cols-2 gap-2 text-sm">
           <div><dt className="text-gray-500">Loại</dt><dd>{CATEGORY_VI[item.category] ?? item.category}</dd></div>
           <div><dt className="text-gray-500">Mức độ</dt><dd>{SEVERITY_VI[item.severity] ?? item.severity}</dd></div>
+          <div><dt className="text-gray-500">Phụ trách</dt><dd>{item.assignedTo ?? "Chưa phân công"}</dd></div>
+          <div><dt className="text-gray-500">Thời gian báo</dt><dd>{new Date(item.createdAt).toLocaleString("vi-VN")}</dd></div>
           <div className="col-span-2"><dt className="text-gray-500">Mô tả</dt><dd>{item.description || "(không có)"}</dd></div>
-          <div className="col-span-2"><dt className="text-gray-500">Thời gian báo</dt><dd>{new Date(item.createdAt).toLocaleString("vi-VN")}</dd></div>
         </dl>
+      </div>
+
+      <div className="bg-white border rounded-lg p-4">
+        <h2 className="font-semibold mb-2">Phân tích AI</h2>
+        {item.aiStatus === "Done" ? (
+          <div className="text-sm space-y-1">
+            <div>Loại AI nhận ra: <b>{CATEGORY_VI[item.aiCategory] ?? item.aiCategory}</b> · tin cậy <b>{Math.round((item.aiConfidence ?? 0) * 100)}%</b></div>
+            <div>
+              Đối chiếu với báo cáo:{" "}
+              {item.aiMatch === true && <span className="text-green-700 font-semibold">Khớp</span>}
+              {item.aiMatch === false && <span className="text-red-700 font-semibold">KHÔNG khớp</span>}
+              {item.aiMatch == null && <span className="text-gray-500">Chưa rõ</span>}
+            </div>
+            {item.aiReason && <div className="text-gray-700">{item.aiReason}</div>}
+          </div>
+        ) : item.aiStatus === "Failed" ? (
+          <p className="text-sm text-amber-700">AI lỗi, cần xem thủ công.</p>
+        ) : (
+          <p className="text-sm text-gray-500">Chưa phân tích.</p>
+        )}
       </div>
 
       <div className="bg-white border rounded-lg p-4">
@@ -61,12 +82,12 @@ export default function IncidentDetail() {
         </div>
       </div>
 
-      {allowedNext(role, item.status).length > 0 && (
+      {next.length > 0 && (
         <div className="bg-white border rounded-lg p-4 space-y-2">
           <h2 className="font-semibold">Cập nhật trạng thái</h2>
           <input className="w-full border rounded p-2 text-sm" placeholder="Ghi chú (không bắt buộc)" value={note} onChange={(e) => setNote(e.target.value)} />
           <div className="flex gap-2 flex-wrap">
-            {allowedNext(role, item.status).map((s) => (
+            {next.map((s) => (
               <button key={s} onClick={() => change(s)} className="bg-blue-600 text-white rounded px-3 py-1.5 text-sm">
                 → {STATUS_VI[s]}
               </button>
@@ -80,9 +101,7 @@ export default function IncidentDetail() {
         <ol className="space-y-2 border-l-2 pl-4">
           {item.history.map((h: any, idx: number) => (
             <li key={idx} className="text-sm">
-              <div>
-                <b>{STATUS_VI[h.from] ?? h.from}</b> → <b>{STATUS_VI[h.to] ?? h.to}</b>
-              </div>
+              <div><b>{STATUS_VI[h.from] ?? h.from}</b> → <b>{STATUS_VI[h.to] ?? h.to}</b></div>
               <div className="text-xs text-gray-500">{new Date(h.changedAt).toLocaleString("vi-VN")}</div>
               {h.note && <div className="text-gray-700">{h.note}</div>}
             </li>

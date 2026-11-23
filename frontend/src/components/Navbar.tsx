@@ -24,6 +24,7 @@ export default function Navbar() {
   }
 
   if (path === "/login") return null;
+  const isManager = user?.role === "Dispatcher" || user?.role === "Admin";
 
   return (
     <header className="bg-white border-b">
@@ -32,6 +33,7 @@ export default function Navbar() {
           <Link href="/incidents" className="font-bold text-blue-700">Sự cố DAU</Link>
           <Link href="/incidents" className="text-sm text-gray-600 hover:text-black">Danh sách</Link>
           <Link href="/report" className="text-sm text-gray-600 hover:text-black">Báo sự cố</Link>
+          {isManager && <Link href="/dashboard" className="text-sm text-gray-600 hover:text-black">Thống kê</Link>}
         </div>
         <div className="flex items-center gap-3 text-sm">
           {user && (
